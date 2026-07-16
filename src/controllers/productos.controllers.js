@@ -63,7 +63,7 @@ export const deleteProductos = async(req,res) => {
     const {id} = req.params;
    const deletedProductos = await eliminarProducto(id)
 
-   if (!deleteProductos) {
+   if (!deletedProductos) {
      return res.status(404).json({
       message: "Producto no encontrado",
     });
@@ -71,7 +71,7 @@ export const deleteProductos = async(req,res) => {
 
   res.json({
     message: "Producto eliminado",
-    product: deleteProductos[0],
+    product: deletedProductos[0],
   });
 
 

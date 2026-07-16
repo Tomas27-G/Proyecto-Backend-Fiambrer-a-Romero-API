@@ -4,7 +4,7 @@ dotenv.config();
 
 export const generarToken = (userDatos) => {
     const payload = {
-        id: userDatos.id
+        id: userDatos._id
     };
 
     return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '15m' });

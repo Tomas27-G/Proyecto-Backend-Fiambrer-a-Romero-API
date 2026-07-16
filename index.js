@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import productosRoutes from "./src/routes/productos.routes.js";
-import authLogin from "./src/routes/auth.routes.js"
+import auth from "./src/routes/auth.routes.js"
 
 dotenv.config();
 const app = express();
@@ -19,7 +19,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/productosQ", productosRoutes);
-app.use("/api/auth",authLogin)
+app.use("/api/auth",auth)
 
 app.use((req, res) => {
     res.status(404).json({
